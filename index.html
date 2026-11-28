@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <title>WHAT IF? — The Future Is Your Choice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="What If home"><span class="brand-mark">W</span><span>WHAT IF<span class="brand-dot">.</span><small>THE FUTURE IS YOUR CHOICE</small></span></a>
+    <div class="top-actions">
+      <span class="live"><i></i><span data-i18n="simulationLive">SIMULATION LIVE</span></span>
+      <button id="langToggle" class="ghost-btn" type="button">العربية</button>
+      <button id="resetBtn" class="ghost-btn" type="button" data-i18n="restart">Restart</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow" data-i18n="commandCenter">CITY COMMAND CENTER / 01</p>
+        <h1 data-i18n="headline">Shape the city.<br><span>Change the future.</span></h1>
+        <p class="hero-copy" data-i18n="intro">Every decision has a consequence. Balance growth, wellbeing, and the environment to build a city that can thrive.</p>
+      </div>
+      <div class="hero-side">
+        <div class="year-label" data-i18n="currentCycle">CURRENT CYCLE</div>
+        <div class="year-value" id="cycleValue">01 <small>/ 06</small></div>
+        <div class="progress-track"><div id="cycleProgress" class="progress-fill"></div></div>
+        <div class="hero-side-foot"><span data-i18n="simulationStatus">SIMULATION STATUS</span><b id="statusText" data-i18n="stable">STABLE</b></div>
+      </div>
+    </section>
+
+    <section class="metrics-grid" aria-label="City indicators">
+      <article class="metric-card">
+        <div class="metric-top"><span data-i18n="treasury">TREASURY</span><span class="metric-icon">◈</span></div>
+        <div class="metric-value"><span id="budgetValue">12,000</span><small> CR</small></div>
+        <div class="metric-note" data-i18n="availableFunds">Available city funds</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-top"><span data-i18n="publicHappiness">PUBLIC HAPPINESS</span><span class="metric-icon">⌁</span></div>
+        <div class="metric-value"><span id="happinessValue">62</span><small>%</small></div>
+        <div class="meter"><i id="happinessBar"></i></div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-top"><span data-i18n="environment">ENVIRONMENT</span><span class="metric-icon">✳</span></div>
+        <div class="metric-value"><span id="environmentValue">48</span><small>%</small></div>
+        <div class="meter"><i id="environmentBar"></i></div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-top"><span data-i18n="education">EDUCATION</span><span class="metric-icon">⌑</span></div>
+        <div class="metric-value"><span id="educationValue">55</span><small>%</small></div>
+        <div class="meter"><i id="educationBar"></i></div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-top"><span data-i18n="employment">EMPLOYMENT</span><span class="metric-icon">⌘</span></div>
+        <div class="metric-value"><span id="employmentValue">58</span><small>%</small></div>
+        <div class="meter"><i id="employmentBar"></i></div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <div class="main-column">
+        <article class="panel decision-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow" data-i18n="priorityBriefing">PRIORITY BRIEFING</p><h2 id="scenarioTitle">The air we breathe</h2></div>
+            <span class="issue-tag" id="issueTag">ENVIRONMENT / 01</span>
+          </div>
+          <p class="scenario-desc" id="scenarioDescription"></p>
+          <div class="situation-box"><span class="signal"></span><p id="scenarioContext"></p></div>
+          <div class="decision-heading"><span data-i18n="chooseAction">CHOOSE YOUR ACTION</span><small data-i18n="oneDecision">ONE DECISION PER CYCLE</small></div>
+          <div id="choices" class="choices"></div>
+          <div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+          <div class="decision-footer">
+            <span id="decisionHint" data-i18n="decisionHint">Your choice will update the city indicators.</span>
+            <button id="nextBtn" class="primary-btn" type="button" disabled><span data-i18n="nextCycle">Next cycle</span><b>↗</b></button>
+          </div>
+        </article>
+
+        <article class="panel history-panel">
+          <div class="panel-heading compact"><div><p class="eyebrow" data-i18n="decisionLog">DECISION LOG</p><h2 data-i18n="yourImpact">Your impact, so far</h2></div><span class="count-pill" id="historyCount">0 / 6</span></div>
+          <div id="historyList" class="history-list"><div class="empty-state" data-i18n="emptyHistory">Your decisions will appear here as the simulation unfolds.</div></div>
+        </article>
+      </div>
+
+      <aside class="side-column">
+        <article class="panel outlook-panel">
+          <div class="panel-heading compact"><div><p class="eyebrow" data-i18n="cityOutlook">CITY OUTLOOK</p><h2 data-i18n="liveIndicators">Live indicators</h2></div><span class="pulse-dot"></span></div>
+          <div class="chart-wrap"><canvas id="cityChart" width="420" height="220" aria-label="City indicators chart"></canvas></div>
+          <div class="chart-legend"><span><i class="legend-happy"></i><span data-i18n="happiness">Happiness</span></span><span><i class="legend-green"></i><span data-i18n="environment">Environment</span></span><span><i class="legend-blue"></i><span data-i18n="education">Education</span></span></div>
+          <p class="outlook-note" data-i18n="chartNote">The chart tracks how your choices shape the city over time.</p>
+        </article>
+        <article class="panel principles-panel">
+          <p class="eyebrow" data-i18n="governanceProtocol">GOVERNANCE PROTOCOL</p>
+          <h2 data-i18n="noPerfectChoice">There is no perfect choice.</h2>
+          <p data-i18n="protocolCopy">Resources are limited. A decision that helps one area may put pressure on another. Think long-term.</p>
+          <div class="protocol-line"><span>01</span><b data-i18n="balance">Balance priorities</b></div>
+          <div class="protocol-line"><span>02</span><b data-i18n="watchBudget">Watch the budget</b></div>
+          <div class="protocol-line"><span>03</span><b data-i18n="thinkAhead">Think ahead</b></div>
+        </article>
+        <article class="save-status"><span class="save-icon">✓</span><span><b data-i18n="autoSave">Progress auto-saved</b><small data-i18n="localSave">Stored on this device</small></span></article>
+      </aside>
+    </section>
+
+    <section id="ending" class="panel ending-panel hidden" aria-live="polite">
+      <p class="eyebrow" data-i18n="finalAssessment">FINAL ASSESSMENT</p>
+      <h2 id="endingTitle"></h2><p id="endingCopy"></p>
+      <div id="finalStats" class="final-stats"></div>
+      <div class="ending-actions"><button id="playAgainBtn" class="primary-btn" type="button"><span data-i18n="playAgain">Run a new simulation</span><b>↗</b></button></div>
+    </section>
+    <footer><span>WHAT IF? <b>•</b> CITY SIMULATION</span><span data-i18n="educationalDemo">An educational decision-making simulation</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
